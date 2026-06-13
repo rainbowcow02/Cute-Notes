@@ -18,6 +18,8 @@
   --share-lilac: #c4a8e0;
   --share-text: #6a5080;
   --share-muted: rgba(90, 69, 112, 0.72);
+  --share-farewell-hold: 0.65s;
+  --share-fade-out: 0.35s;
 
   position: relative;
   background: linear-gradient(
@@ -27,7 +29,7 @@
     rgba(240, 228, 255, 0.7) 100%
   );
   border-radius: 28px 28px 28px 10px;
-  padding: 2.25rem 1.75rem 1.5rem;
+  padding: 2.25rem 1.75rem 2rem;
   max-width: 420px;
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.9);
@@ -213,32 +215,64 @@
   font-family: 'Kurale', serif;
   font-size: 0.78rem;
   color: var(--share-muted);
-  margin: 0 0 1.35rem;
+  margin: 0;
   letter-spacing: 0.02em;
 }
 
-.share-modal__done {
-  width: 100%;
-  padding: 0.65rem;
-  background: transparent;
-  border: none;
-  border-radius: 999px;
+.share-modal__body {
+  transition: opacity 0.3s ease;
+}
+
+.share-modal--closing .share-modal__body {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.share-modal--closing {
+  animation: share-fade-out var(--share-fade-out) ease var(--share-farewell-hold) forwards;
+  pointer-events: none;
+}
+
+.modal-backdrop--closing {
+  animation: share-fade-out var(--share-fade-out) ease var(--share-farewell-hold) forwards;
+  pointer-events: none;
+}
+
+.share-modal__farewell {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease 0.15s;
+}
+
+.share-modal--closing .share-modal__farewell {
+  opacity: 1;
+}
+
+.share-modal__farewell-text {
   font-family: 'Jersey 15', sans-serif;
-  font-size: 0.82rem;
-  letter-spacing: 0.05em;
-  color: var(--share-muted);
-  cursor: pointer;
-  transition: color 0.15s, background 0.15s;
-}
-
-.share-modal__done:hover {
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
   color: var(--share-text);
-  background: rgba(255, 255, 255, 0.45);
 }
 
-.share-modal__done:focus-visible {
-  outline: 2px solid var(--share-pink);
-  outline-offset: 2px;
+.share-modal__farewell-sparkles {
+  font-size: 0.6rem;
+  letter-spacing: 0.65em;
+  color: rgba(196, 168, 224, 0.7);
+  opacity: 0;
+  transition: opacity 0.35s ease 0.35s;
+}
+
+.share-modal--closing .share-modal__farewell-sparkles {
+  opacity: 1;
 }
 
 @keyframes share-copy-shimmer {
@@ -268,5 +302,14 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes share-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }

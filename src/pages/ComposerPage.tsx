@@ -418,22 +418,24 @@ export function ComposerPage() {
       </main>
 
       <footer className="composer__footer">
-        <button
-          type="button"
-          className="composer__btn composer__btn--secondary"
-          onClick={() => setPreviewing(true)}
-          disabled={!canSend}
-        >
-          Preview
-        </button>
-        <button
-          type="button"
-          className="composer__btn composer__btn--primary"
-          onClick={send}
-          disabled={!canSend}
-        >
-          Send note
-        </button>
+        <div className="composer__footer-actions">
+          <button
+            type="button"
+            className="composer__btn composer__btn--secondary"
+            onClick={() => setPreviewing(true)}
+            disabled={!canSend}
+          >
+            Preview
+          </button>
+          <button
+            type="button"
+            className="composer__btn composer__btn--primary"
+            onClick={send}
+            disabled={!canSend}
+          >
+            Send note
+          </button>
+        </div>
       </footer>
 
       {previewing && (

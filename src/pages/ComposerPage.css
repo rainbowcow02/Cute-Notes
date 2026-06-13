@@ -1319,7 +1319,7 @@
   left: 0;
   right: 0;
   display: flex;
-  gap: 0.75rem;
+  justify-content: center;
   padding: 1rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
   background: linear-gradient(
     180deg,
@@ -1328,9 +1328,14 @@
     rgba(252, 240, 248, 0.96) 100%
   );
   border-top: 1px solid rgba(255, 255, 255, 0.65);
-  max-width: 1100px;
-  margin: 0 auto;
   z-index: 10;
+}
+
+.composer__footer-actions {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 1100px;
 }
 
 .composer__btn {
