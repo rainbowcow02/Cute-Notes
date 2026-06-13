@@ -12,7 +12,7 @@ interface EnvelopeRevealProps {
   note: NoteData
 }
 
-const OPENING_MS = 900
+const OPENING_MS = 1600
 
 export function EnvelopeReveal({ note }: EnvelopeRevealProps) {
   const [phase, setPhase] = useState<RevealPhase>('sealed')
@@ -67,8 +67,8 @@ export function EnvelopeReveal({ note }: EnvelopeRevealProps) {
           <EnvelopeBody envelope={style.envelope} />
           {isAnimating && (
             <div
-              className={`envelope-reveal${
-                phase === 'opening' ? ' envelope-reveal--rising' : ' envelope-reveal--landed'
+              className={`envelope-reveal envelope-reveal--rising${
+                phase === 'revealed' ? ' envelope-reveal--complete' : ''
               }`}
             >
               <NoteCard note={note} showParticles revealContent={phase === 'revealed'} />

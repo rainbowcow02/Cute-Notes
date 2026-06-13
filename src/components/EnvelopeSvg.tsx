@@ -89,8 +89,8 @@ export function EnvelopeFlap({
               type="rotate"
               from={`0 ${FLAP_HINGE_X} ${FLAP_HINGE_Y}`}
               to={`-180 ${FLAP_HINGE_X} ${FLAP_HINGE_Y}`}
-              dur="0.36s"
-              begin="0.12s"
+              dur="0.75s"
+              begin="0.2s"
               fill="freeze"
               calcMode="spline"
               keySplines="0.25 0.85 0.35 1"

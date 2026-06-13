@@ -1,4 +1,5 @@
 .envelope-scene {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -30,10 +31,6 @@
   outline: 2px solid #c87898;
   outline-offset: 4px;
   border-radius: 12px;
-}
-
-.envelope-scene--revealed .envelope-scene__stage {
-  min-height: auto;
 }
 
 .envelope-scene:not(.envelope-scene--sealed) .envelope-scene__prompt-row {
@@ -97,6 +94,10 @@
 }
 
 .envelope-scene__send-back {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
   font-family: 'Itim', cursive;
   font-size: 1.05rem;
   color: #c87898;
@@ -111,7 +112,7 @@
 
 .envelope-scene__send-back:hover {
   background: #fff;
-  transform: translateY(-1px);
+  transform: translateX(-50%) translateY(-1px);
 }
 
 .envelope__prompt {
@@ -150,7 +151,7 @@
 }
 
 .envelope-scene--opening .envelope__flap-wrap {
-  animation: envelope-flap-tuck 0s linear 280ms forwards;
+  animation: envelope-flap-tuck 0s linear 520ms forwards;
 }
 
 @keyframes envelope-flap-tuck {
@@ -165,7 +166,7 @@
 }
 
 .envelope-scene--opening .envelope__body {
-  animation: envelope-body-fade 200ms ease 700ms forwards;
+  animation: envelope-body-fade 350ms ease 1250ms forwards;
 }
 
 .envelope-scene--revealed .envelope__body-wrap,
@@ -177,15 +178,15 @@
 
 /* Flap swing uses SVG animateTransform (viewBox pivot); CSS only fades it out */
 .envelope__flap--open {
-  animation: envelope-flap-vanish 160ms ease 520ms forwards;
+  animation: envelope-flap-vanish 280ms ease 900ms forwards;
 }
 
 .envelope__seal {
   transform-origin: 130px 58px;
   transform-box: view-box;
   transition:
-    opacity 180ms ease,
-    transform 180ms ease;
+    opacity 320ms ease,
+    transform 320ms ease;
 }
 
 .envelope__seal--break {
@@ -209,21 +210,23 @@
 .envelope-reveal--rising {
   opacity: 0;
   transform: translate(-50%, calc(-50% + 36px)) scale(0.22);
-  animation: card-rise-from-envelope 500ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+  animation: card-rise-from-envelope 1100ms cubic-bezier(0.33, 0, 0.2, 1) 420ms forwards;
 }
 
-.envelope-reveal--landed {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
+.envelope-reveal--complete {
   pointer-events: auto;
-}
-
-.envelope-reveal--landed .note-card {
-  animation: envelope-card-hover 5s ease-in-out infinite;
 }
 
 .envelope-reveal .note-card {
   pointer-events: auto;
+}
+
+/* Hide note text while the envelope opens and the card scales up */
+.envelope-reveal--rising:not(.envelope-reveal--complete) .note-card__salutation,
+.envelope-reveal--rising:not(.envelope-reveal--complete) .note-card__body-wrap,
+.envelope-reveal--rising:not(.envelope-reveal--complete) .note-card__valediction {
+  visibility: hidden;
+  opacity: 0;
 }
 
 /* ── Keyframes ── */
@@ -260,24 +263,14 @@
   }
 }
 
-@keyframes envelope-card-hover {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
 @keyframes send-back-rise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateX(-50%) translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(-50%) translateY(0);
   }
 }
 
@@ -304,10 +297,6 @@
     animation: none;
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
-  }
-
-  .envelope-reveal--landed .note-card {
-    animation: none;
   }
 
   .envelope-scene__send-back {
