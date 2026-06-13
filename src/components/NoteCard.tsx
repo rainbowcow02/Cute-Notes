@@ -1,6 +1,7 @@
 import type { NoteData } from '../types/note'
 import { getCardStyle } from '../data/cardStyles'
 import { formatSalutation, formatValediction } from '../lib/formatNoteFields'
+import { FitTextScale } from './FitTextScale'
 import { ParticleCanvas } from './ParticleCanvas'
 import './NoteCard.css'
 
@@ -58,7 +59,11 @@ export function NoteCard({ note, showParticles = true }: NoteCardProps) {
         )}
 
         {style.id === 'grid-garden' && note.salutation && (
-          <p className="note-card__salutation">{formatSalutation(note.salutation)}</p>
+          <p className="note-card__salutation">
+            <FitTextScale watch={note.salutation} className="note-card__fit-text">
+              {formatSalutation(note.salutation)}
+            </FitTextScale>
+          </p>
         )}
 
         <div className={`note-card__surface ${surfaceClass(style)}`}>
@@ -74,7 +79,11 @@ export function NoteCard({ note, showParticles = true }: NoteCardProps) {
 
           <div className="note-card__inner">
             {style.id !== 'grid-garden' && note.salutation && (
-              <p className="note-card__salutation">{formatSalutation(note.salutation)}</p>
+              <p className="note-card__salutation">
+                <FitTextScale watch={note.salutation} className="note-card__fit-text">
+                  {formatSalutation(note.salutation)}
+                </FitTextScale>
+              </p>
             )}
             <div className="note-card__body-wrap">
               {note.body ? (
@@ -86,7 +95,11 @@ export function NoteCard({ note, showParticles = true }: NoteCardProps) {
               )}
             </div>
             {note.valediction && (
-              <p className="note-card__valediction">{formatValediction(note.valediction)}</p>
+              <p className="note-card__valediction">
+                <FitTextScale watch={note.valediction} className="note-card__fit-text">
+                  {formatValediction(note.valediction)}
+                </FitTextScale>
+              </p>
             )}
           </div>
         </div>
