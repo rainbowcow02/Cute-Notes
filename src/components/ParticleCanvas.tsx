@@ -504,7 +504,8 @@ export function ParticleCanvas({ animationId, active = true, className }: Partic
       const sizeTarget =
         parent.closest('.note-card__surface, .stationery-pad__surface') ?? parent
       dpr = getCanvasDpr()
-      const { width, height } = sizeTarget.getBoundingClientRect()
+      const width = sizeTarget.clientWidth
+      const height = sizeTarget.clientHeight
       if (width < 2 || height < 2) return
       if (
         Math.abs(width - lastWidth) < 1 &&
@@ -518,6 +519,8 @@ export function ParticleCanvas({ animationId, active = true, className }: Partic
       lastHeight = height
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
+      canvas.style.width = `${width}px`
+      canvas.style.height = `${height}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       particlesRef.current =
         animationId === 'ducks'
@@ -545,6 +548,9 @@ export function ParticleCanvas({ animationId, active = true, className }: Partic
     const surface = parent?.closest('.note-card__surface, .stationery-pad__surface')
     if (parent) resizeObserver.observe(parent)
     if (surface && surface !== parent) resizeObserver.observe(surface)
+
+    const envelopeReveal = canvas.parentElement?.closest('.envelope-reveal')
+    envelopeReveal?.addEventListener('animationend', resize)
 
     window.addEventListener('resize', resize)
 
@@ -676,6 +682,7 @@ export function ParticleCanvas({ animationId, active = true, className }: Partic
 
     return () => {
       resizeObserver.disconnect()
+      envelopeReveal?.removeEventListener('animationend', resize)
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', syncLoop)
       syncLoopRef.current = null
