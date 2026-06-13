@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { getCanvasDpr, getCanvasTargetFps, isMobileViewport, scaleParticleCount } from '../lib/performance'
+import './ParticleCanvas.css'
 import type { AnimationId } from '../types/note'
 import blossom1 from '../../assets/cblossom-1.svg'
 import blossom2 from '../../assets/cblossom-2.svg'
@@ -493,15 +494,30 @@ export function ParticleCanvas({ animationId, active = true, className }: Partic
 
     let dpr = getCanvasDpr()
 
+    let lastWidth = 0
+    let lastHeight = 0
+
     const resize = () => {
       const parent = canvas.parentElement
       if (!parent) return
+
+      const sizeTarget =
+        parent.closest('.note-card__surface, .stationery-pad__surface') ?? parent
       dpr = getCanvasDpr()
-      const { width, height } = parent.getBoundingClientRect()
-      canvas.width = width * dpr
-      canvas.height = height * dpr
-      canvas.style.width = `${width}px`
-      canvas.style.height = `${height}px`
+      const { width, height } = sizeTarget.getBoundingClientRect()
+      if (width < 2 || height < 2) return
+      if (
+        Math.abs(width - lastWidth) < 1 &&
+        Math.abs(height - lastHeight) < 1 &&
+        canvas.width > 0
+      ) {
+        return
+      }
+
+      lastWidth = width
+      lastHeight = height
+      canvas.width = Math.round(width * dpr)
+      canvas.height = Math.round(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       particlesRef.current =
         animationId === 'ducks'
@@ -520,6 +536,16 @@ export function ParticleCanvas({ animationId, active = true, className }: Partic
     }
 
     resize()
+    requestAnimationFrame(() => {
+      requestAnimationFrame(resize)
+    })
+
+    const resizeObserver = new ResizeObserver(resize)
+    const parent = canvas.parentElement
+    const surface = parent?.closest('.note-card__surface, .stationery-pad__surface')
+    if (parent) resizeObserver.observe(parent)
+    if (surface && surface !== parent) resizeObserver.observe(surface)
+
     window.addEventListener('resize', resize)
 
     const shouldRun = () => activeRef.current && document.visibilityState === 'visible'
@@ -649,6 +675,7 @@ export function ParticleCanvas({ animationId, active = true, className }: Partic
     syncLoop()
 
     return () => {
+      resizeObserver.disconnect()
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', syncLoop)
       syncLoopRef.current = null
@@ -660,5 +687,11 @@ export function ParticleCanvas({ animationId, active = true, className }: Partic
     syncLoopRef.current?.()
   }, [active])
 
-  return <canvas ref={canvasRef} className={className} aria-hidden="true" />
+  return (
+    <canvas
+      ref={canvasRef}
+      className={className ? `particle-canvas ${className}` : 'particle-canvas'}
+      aria-hidden="true"
+    />
+  )
 }
