@@ -13,9 +13,12 @@ interface EnvelopeRevealProps {
 }
 
 const OPENING_MS = 1600
+/** Valediction stagger (240ms) + note-reveal-rise duration (450ms) */
+const TEXT_REVEAL_COMPLETE_MS = 690
 
 export function EnvelopeReveal({ note }: EnvelopeRevealProps) {
   const [phase, setPhase] = useState<RevealPhase>('sealed')
+  const [showSendBack, setShowSendBack] = useState(false)
   const style = getCardStyle(note.styleId)
   const isAnimating = phase !== 'sealed'
   const flapOpen = isAnimating
@@ -24,6 +27,17 @@ export function EnvelopeReveal({ note }: EnvelopeRevealProps) {
   useEffect(() => {
     if (phase !== 'opening') return
     const id = window.setTimeout(() => setPhase('revealed'), OPENING_MS)
+    return () => window.clearTimeout(id)
+  }, [phase])
+
+  useEffect(() => {
+    if (phase !== 'revealed') {
+      setShowSendBack(false)
+      return
+    }
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const delayMs = reducedMotion ? 0 : TEXT_REVEAL_COMPLETE_MS
+    const id = window.setTimeout(() => setShowSendBack(true), delayMs)
     return () => window.clearTimeout(id)
   }, [phase])
 
@@ -83,7 +97,7 @@ export function EnvelopeReveal({ note }: EnvelopeRevealProps) {
         </div>
       </div>
 
-      {phase === 'revealed' && (
+      {showSendBack && (
         <Link to="/" className="envelope-scene__send-back">
           Send one back 💌
         </Link>
