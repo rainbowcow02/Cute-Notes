@@ -148,10 +148,27 @@
 
 .envelope__flap-wrap {
   z-index: 3;
+  perspective: 650px;
+  perspective-origin: center 0;
+  overflow: visible;
+}
+
+.envelope__flap-hinge {
+  position: absolute;
+  inset: 0;
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.envelope__flap-hinge--open {
+  animation:
+    envelope-flap-fold 750ms cubic-bezier(0.25, 0.85, 0.35, 1) 200ms forwards,
+    envelope-flap-vanish 280ms ease 1050ms forwards;
 }
 
 .envelope-scene--opening .envelope__flap-wrap {
-  animation: envelope-flap-tuck 0s linear 520ms forwards;
+  animation: envelope-flap-tuck 0s linear 920ms forwards;
 }
 
 @keyframes envelope-flap-tuck {
@@ -176,17 +193,11 @@
   pointer-events: none;
 }
 
-/* Flap swing uses SVG animateTransform (viewBox pivot); CSS only fades it out */
-.envelope__flap--open {
-  animation: envelope-flap-vanish 280ms ease 900ms forwards;
-}
-
 .envelope__seal {
-  transform-origin: 130px 58px;
   transform-box: view-box;
   transition:
-    opacity 320ms ease,
-    transform 320ms ease;
+    opacity 420ms ease 120ms,
+    transform 420ms ease 120ms;
 }
 
 .envelope__seal--break {
@@ -230,6 +241,16 @@
 }
 
 /* ── Keyframes ── */
+@keyframes envelope-flap-fold {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    /* Stop short of flat — stays visible while folding back on the top hinge */
+    transform: rotateX(-125deg);
+  }
+}
+
 @keyframes envelope-flap-vanish {
   to {
     opacity: 0;
@@ -280,7 +301,7 @@
     animation: none;
   }
 
-  .envelope__flap--open {
+  .envelope__flap-hinge--open {
     animation: envelope-flap-vanish 150ms ease forwards;
   }
 

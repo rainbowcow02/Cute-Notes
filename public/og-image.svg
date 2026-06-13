@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dceeff"/>
+      <stop offset="28%" stop-color="#e8e4ff"/>
+      <stop offset="52%" stop-color="#f0e0f8"/>
+      <stop offset="78%" stop-color="#fce4f0"/>
+      <stop offset="100%" stop-color="#fff0f5"/>
+    </linearGradient>
+    <radialGradient id="skyGlow1" cx="12%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="rgba(220,210,255,0.5)"/>
+      <stop offset="100%" stop-color="rgba(220,210,255,0)"/>
+    </radialGradient>
+    <radialGradient id="skyGlow2" cx="88%" cy="28%" r="40%">
+      <stop offset="0%" stop-color="rgba(200,230,255,0.55)"/>
+      <stop offset="100%" stop-color="rgba(200,230,255,0)"/>
+    </radialGradient>
+    <filter id="shadow" x="-50%" y="-30%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#3d2d5c" flood-opacity="0.14"/>
+    </filter>
+    <radialGradient id="groundShadow" cx="50%" cy="0%" rx="61%" ry="32.5%">
+      <stop offset="0%" stop-color="rgba(45,30,70,0.52)"/>
+      <stop offset="40%" stop-color="rgba(45,30,70,0.31)"/>
+      <stop offset="66%" stop-color="rgba(45,30,70,0.13)"/>
+      <stop offset="94%" stop-color="rgba(45,30,70,0)"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <rect width="1200" height="630" fill="url(#skyGlow1)"/>
+  <rect width="1200" height="630" fill="url(#skyGlow2)"/>
+
+  <g transform="translate(600 340)">
+    <ellipse cx="0" cy="118" rx="158" ry="38" fill="url(#groundShadow)"/>
+
+    <g transform="translate(-195 -108)" filter="url(#shadow)">
+      <!-- Envelope body -->
+      <path d="M 0 0 L 0 160 Q 0 166 6 166 L 384 166 Q 390 166 390 160 L 390 0 Z" fill="#352848"/>
+      <polygon points="0,58 195,58 0,166" fill="#2a1f40"/>
+      <polygon points="390,58 195,58 390,166" fill="#2a1f40"/>
+      <!-- Flap -->
+      <polygon points="0,0 390,0 195,58" fill="#1e1630"/>
+      <!-- Seal -->
+      <circle cx="195" cy="58" r="33" fill="#d4a574"/>
+      <text x="195" y="62" text-anchor="middle" dominant-baseline="middle" fill="#1a1428" font-size="28" font-family="Georgia, serif">'</text>
+    </g>
+  </g>
+</svg>

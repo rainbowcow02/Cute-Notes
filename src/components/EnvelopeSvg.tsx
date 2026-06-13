@@ -10,8 +10,6 @@ interface EnvelopePartProps {
 /** Shared vertices: flap bottom & wing tops meet at y=58, full width 0–260 */
 const W = 260
 const SEAL_Y = 58
-const FLAP_HINGE_X = W / 2
-const FLAP_HINGE_Y = 0
 const H = 166
 
 export function EnvelopeBody({ envelope }: Pick<EnvelopePartProps, 'envelope'>) {
@@ -69,49 +67,36 @@ export function EnvelopeFlap({
 }: EnvelopePartProps) {
   return (
     <div className="envelope__flap-wrap">
-      <svg
-        className="envelope__svg envelope__svg--flap"
-        viewBox={`0 0 ${W} ${H}`}
-        width={W}
-        height={H}
-        aria-hidden="true"
+      <div
+        className={`envelope__flap-hinge${flapOpen ? ' envelope__flap-hinge--open' : ''}`}
       >
-        <g className={`envelope__flap${flapOpen ? ' envelope__flap--open' : ''}`}>
-          {/* Closed: wide edge at top, apex at seal. Opens by folding back around top hinge. */}
+        <svg
+          className="envelope__svg envelope__svg--flap"
+          viewBox={`0 0 ${W} ${H}`}
+          width={W}
+          height={H}
+          aria-hidden="true"
+        >
+          {/* Closed: wide edge at top, apex at seal. Folds back on the top horizontal hinge. */}
           <polygon
             points={`0,0 ${W},0 ${W / 2},${SEAL_Y}`}
             fill={envelope.flap}
           />
-          {flapOpen && (
-            <animateTransform
-              attributeName="transform"
-              attributeType="XML"
-              type="rotate"
-              from={`0 ${FLAP_HINGE_X} ${FLAP_HINGE_Y}`}
-              to={`-180 ${FLAP_HINGE_X} ${FLAP_HINGE_Y}`}
-              dur="0.75s"
-              begin="0.2s"
-              fill="freeze"
-              calcMode="spline"
-              keySplines="0.25 0.85 0.35 1"
-              keyTimes="0;1"
-            />
-          )}
-        </g>
-        <g className={`envelope__seal${sealBreak ? ' envelope__seal--break' : ''}`}>
-          <circle cx={W / 2} cy={SEAL_Y} r={22} fill={envelope.seal} />
-          <text
-            x={W / 2}
-            y={SEAL_Y + 1}
-            textAnchor="middle"
-            dominantBaseline="middle"
-            fill={envelope.sealText}
-            fontSize={18}
-          >
-            {motif}
-          </text>
-        </g>
-      </svg>
+          <g className={`envelope__seal${sealBreak ? ' envelope__seal--break' : ''}`}>
+            <circle cx={W / 2} cy={SEAL_Y} r={22} fill={envelope.seal} />
+            <text
+              x={W / 2}
+              y={SEAL_Y + 1}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fill={envelope.sealText}
+              fontSize={18}
+            >
+              {motif}
+            </text>
+          </g>
+        </svg>
+      </div>
     </div>
   )
 }
