@@ -33,7 +33,11 @@ export function ShareModal({ url, onClose }: ShareModalProps) {
         </p>
         <div className="share-modal__url-row">
           <input className="share-modal__url" readOnly value={url} onFocus={(e) => e.target.select()} />
-          <button type="button" className="share-modal__copy" onClick={copy}>
+          <button
+            type="button"
+            className={`share-modal__copy${copied ? ' share-modal__copy--copied' : ''}`}
+            onClick={copy}
+          >
             {copied ? 'Copied!' : 'Copy link'}
           </button>
         </div>
