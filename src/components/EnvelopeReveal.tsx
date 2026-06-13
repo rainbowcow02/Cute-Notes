@@ -12,7 +12,8 @@ interface EnvelopeRevealProps {
   note: NoteData
 }
 
-const OPENING_MS = 1600
+/** Card rise delay (850ms) + duration (1100ms) + small buffer */
+const OPENING_MS = 2000
 /** Valediction stagger (240ms) + note-reveal-rise duration (450ms) */
 const TEXT_REVEAL_COMPLETE_MS = 690
 
