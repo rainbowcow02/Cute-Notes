@@ -18,6 +18,8 @@
   --share-lilac: #c4a8e0;
   --share-text: #6a5080;
   --share-muted: rgba(90, 69, 112, 0.72);
+  --share-farewell-hold: 0.65s;
+  --share-fade-out: 0.35s;
 
   position: relative;
   background: linear-gradient(
@@ -27,7 +29,7 @@
     rgba(240, 228, 255, 0.7) 100%
   );
   border-radius: 28px 28px 28px 10px;
-  padding: 2.25rem 1.75rem 1.5rem;
+  padding: 2.25rem 1.75rem 2rem;
   max-width: 420px;
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.9);
@@ -127,16 +129,17 @@
 
 .share-modal__url-row {
   display: flex;
-  gap: 0.5rem;
+  flex-direction: column;
+  gap: 0.65rem;
   margin-bottom: 0.85rem;
 }
 
 .share-modal__url {
-  flex: 1;
+  width: 100%;
   min-width: 0;
   font-family: 'Jersey 15', sans-serif;
   font-size: 0.72rem;
-  padding: 0.7rem 0.8rem;
+  padding: 0.65rem 0.8rem;
   border: 1px solid rgba(196, 168, 224, 0.35);
   border-radius: 12px 12px 12px 4px;
   background: rgba(255, 255, 255, 0.65);
@@ -151,69 +154,135 @@
 }
 
 .share-modal__copy {
-  flex-shrink: 0;
-  padding: 0.7rem 1.1rem;
+  width: 100%;
+  padding: 0.95rem 1.25rem;
   background: linear-gradient(
     135deg,
     #fff 0%,
-    var(--share-pink) 40%,
-    var(--share-lilac) 100%
+    var(--share-pink) 35%,
+    var(--share-lilac) 65%,
+    #fff 100%
   );
+  background-size: 200% 200%;
   color: #5a4070;
   border: none;
-  border-radius: 12px 12px 4px 12px;
+  border-radius: 999px;
   font-family: 'Jersey 15', sans-serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
   cursor: pointer;
   box-shadow:
-    0 0 14px rgba(240, 176, 216, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    0 0 22px rgba(240, 176, 216, 0.42),
+    0 4px 16px rgba(180, 150, 200, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
   transition: transform 0.15s, box-shadow 0.15s;
+  animation: share-copy-shimmer 4s ease-in-out infinite;
 }
 
 .share-modal__copy:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow:
-    0 0 20px rgba(240, 176, 216, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    0 0 28px rgba(240, 176, 216, 0.52),
+    0 6px 20px rgba(180, 150, 200, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.share-modal__copy:active {
+  transform: translateY(0);
+}
+
+.share-modal__copy--copied {
+  background: linear-gradient(135deg, #e8f8ee 0%, #b8e8c8 50%, #e8f8ee 100%);
+  background-size: 100% 100%;
+  animation: none;
+  box-shadow:
+    0 0 18px rgba(140, 210, 170, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.share-modal__copy--copied:hover {
+  box-shadow:
+    0 0 22px rgba(140, 210, 170, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .share-modal__copy:focus-visible {
   outline: 2px solid var(--share-pink);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .share-modal__hint {
   font-family: 'Kurale', serif;
   font-size: 0.78rem;
   color: var(--share-muted);
-  margin: 0 0 1.35rem;
+  margin: 0;
   letter-spacing: 0.02em;
 }
 
-.share-modal__done {
-  width: 100%;
-  padding: 0.8rem;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1.5px solid rgba(196, 168, 224, 0.4);
-  border-radius: 999px;
+.share-modal__body {
+  transition: opacity 0.3s ease;
+}
+
+.share-modal--closing .share-modal__body {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.share-modal--closing {
+  animation: share-fade-out var(--share-fade-out) ease var(--share-farewell-hold) forwards;
+  pointer-events: none;
+}
+
+.modal-backdrop--closing {
+  animation: share-fade-out var(--share-fade-out) ease var(--share-farewell-hold) forwards;
+  pointer-events: none;
+}
+
+.share-modal__farewell {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease 0.15s;
+}
+
+.share-modal--closing .share-modal__farewell {
+  opacity: 1;
+}
+
+.share-modal__farewell-text {
   font-family: 'Jersey 15', sans-serif;
-  font-size: 0.9rem;
-  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
   color: var(--share-text);
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
 }
 
-.share-modal__done:hover {
-  background: rgba(255, 255, 255, 0.75);
-  border-color: rgba(240, 176, 216, 0.55);
+.share-modal__farewell-sparkles {
+  font-size: 0.6rem;
+  letter-spacing: 0.65em;
+  color: rgba(196, 168, 224, 0.7);
+  opacity: 0;
+  transition: opacity 0.35s ease 0.35s;
 }
 
-.share-modal__done:focus-visible {
-  outline: 2px solid var(--share-pink);
-  outline-offset: 2px;
+.share-modal--closing .share-modal__farewell-sparkles {
+  opacity: 1;
+}
+
+@keyframes share-copy-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 @keyframes share-fade-in {
@@ -233,5 +302,14 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes share-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }

@@ -2,6 +2,7 @@ import { memo, useCallback, useRef, useState } from 'react'
 import type { AnimationId, CardStyleId, NoteData } from '../types/note'
 import { CARD_STYLES, getCardStyle } from '../data/cardStyles'
 import { ANIMATIONS } from '../data/animations'
+import { FitTextScale } from '../components/FitTextScale'
 import { NoteCard } from '../components/NoteCard'
 import { ParticleCanvas } from '../components/ParticleCanvas'
 import { ShareModal } from '../components/ShareModal'
@@ -11,16 +12,19 @@ import './ComposerPage.css'
 
 const BODY_MAX = 150
 
-/** Dreamcore exploration demo — Sakura Cloud + cherry blossoms */
+/** Default composer state — Sakura Cloud + cherry blossoms */
 const EXPLORATION_DEMO: NoteData = {
   styleId: 'sakura-cloud',
   animationId: 'cherry-blossoms',
-  salutation: 'dear my little duck prince',
+  salutation: '',
   body: '',
-  valediction: 'your little ketchup packet',
+  valediction: '',
 }
 
 type TextDraft = Pick<NoteData, 'salutation' | 'body' | 'valediction'>
+
+const SALUTATION_PLACEHOLDER = 'dear my little duck prince'
+const VALEDICTION_PLACEHOLDER = 'your little ketchup packet'
 
 function DecoratedSalutationInput({
   value,
@@ -29,19 +33,27 @@ function DecoratedSalutationInput({
   value: string
   onChange: (value: string) => void
 }) {
+  const displayText = value || SALUTATION_PLACEHOLDER
+
   return (
     <span className="stationery-field__decorated stationery-field__decorated--salutation">
-      <input
-        type="text"
-        className="stationery-field__input stationery-field__input--salutation"
-        placeholder="dear my little duck prince,"
-        value={value}
-        onChange={(e) => onChange(stripSalutationPunctuation(e.target.value))}
-        maxLength={80}
-      />
-      <span className="stationery-field__auto-punct" aria-hidden="true">
-        ,
-      </span>
+      <FitTextScale
+        watch={displayText}
+        measureText={`${displayText},`}
+        className="stationery-field__decorated-fit stationery-field__decorated-fit--salutation"
+      >
+        <input
+          type="text"
+          className="stationery-field__input stationery-field__input--salutation"
+          placeholder={`${SALUTATION_PLACEHOLDER},`}
+          value={value}
+          onChange={(e) => onChange(stripSalutationPunctuation(e.target.value))}
+          maxLength={80}
+        />
+        <span className="stationery-field__auto-punct" aria-hidden="true">
+          ,
+        </span>
+      </FitTextScale>
     </span>
   )
 }
@@ -53,21 +65,29 @@ function DecoratedValedictionInput({
   value: string
   onChange: (value: string) => void
 }) {
+  const displayText = value || VALEDICTION_PLACEHOLDER
+
   return (
     <span className="stationery-field__decorated stationery-field__decorated--valediction">
-      <span className="stationery-field__decorated-inner">
-        <span className="stationery-field__auto-punct stationery-field__auto-punct--prefix" aria-hidden="true">
-          –
+      <FitTextScale
+        watch={displayText}
+        measureText={`– ${displayText}`}
+        className="stationery-field__decorated-fit stationery-field__decorated-fit--valediction"
+      >
+        <span className="stationery-field__decorated-inner">
+          <span className="stationery-field__auto-punct stationery-field__auto-punct--prefix" aria-hidden="true">
+            –
+          </span>
+          <input
+            type="text"
+            className="stationery-field__input stationery-field__input--valediction"
+            placeholder={VALEDICTION_PLACEHOLDER}
+            value={value}
+            onChange={(e) => onChange(stripValedictionPunctuation(e.target.value))}
+            maxLength={80}
+          />
         </span>
-        <input
-          type="text"
-          className="stationery-field__input stationery-field__input--valediction"
-          placeholder="your little ketchup packet"
-          value={value}
-          onChange={(e) => onChange(stripValedictionPunctuation(e.target.value))}
-          maxLength={80}
-        />
-      </span>
+      </FitTextScale>
     </span>
   )
 }
@@ -333,9 +353,7 @@ export function ComposerPage() {
   })
 
   const selectStyle = useCallback((id: CardStyleId) => {
-    const card = getCardStyle(id)
     setStyleId(id)
-    setAnimationId(card.defaultAnimation)
   }, [])
 
   const selectAnimation = useCallback((id: AnimationId) => {
@@ -400,22 +418,24 @@ export function ComposerPage() {
       </main>
 
       <footer className="composer__footer">
-        <button
-          type="button"
-          className="composer__btn composer__btn--secondary"
-          onClick={() => setPreviewing(true)}
-          disabled={!canSend}
-        >
-          Preview
-        </button>
-        <button
-          type="button"
-          className="composer__btn composer__btn--primary"
-          onClick={send}
-          disabled={!canSend}
-        >
-          Send note
-        </button>
+        <div className="composer__footer-actions">
+          <button
+            type="button"
+            className="composer__btn composer__btn--secondary"
+            onClick={() => setPreviewing(true)}
+            disabled={!canSend}
+          >
+            Preview
+          </button>
+          <button
+            type="button"
+            className="composer__btn composer__btn--primary"
+            onClick={send}
+            disabled={!canSend}
+          >
+            Send note
+          </button>
+        </div>
       </footer>
 
       {previewing && (

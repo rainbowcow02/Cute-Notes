@@ -74,6 +74,19 @@
   flex-shrink: 0;
 }
 
+.note-card__fit-text {
+  display: inline-block;
+  max-width: 100%;
+  font-size: calc(1em * var(--fit-text-scale, 1));
+  position: relative;
+}
+
+.note-card__fit-text .fit-text-scale__mirror {
+  font-family: inherit;
+  font-size: 1em;
+  line-height: inherit;
+}
+
 .note-card__salutation {
   margin: 0 0 0.5rem;
   text-align: left;
