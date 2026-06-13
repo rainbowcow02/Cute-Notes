@@ -1,12 +1,16 @@
 .note-page {
+  position: relative;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #fdf6f8 0%, #f0e8f4 100%);
+  overflow-x: hidden;
+  color: var(--dream-text);
 }
 
 .note-page__main {
+  position: relative;
+  z-index: 1;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -20,6 +24,11 @@
   justify-content: center;
   text-align: center;
   padding: 2rem;
+}
+
+.note-page--error > :not(.dream-ambient) {
+  position: relative;
+  z-index: 1;
 }
 
 .note-page__error-msg {
@@ -46,6 +55,8 @@
 }
 
 .note-page__footer {
+  position: relative;
+  z-index: 1;
   text-align: center;
   padding: 1.5rem;
   margin-top: auto;
