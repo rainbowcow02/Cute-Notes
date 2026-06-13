@@ -19,7 +19,6 @@
   --dream-text: #6a5080;
   --dream-text-muted: rgba(106, 80, 128, 0.72);
   --composer-header-clearance: 11rem;
-  --composer-card-max-width: min(550px, calc(100vw - 2.5rem));
   --composer-footer-gap: 36px;
 
   position: relative;
@@ -1418,7 +1417,7 @@
 
 .preview-overlay__inner {
   width: 100%;
-  max-width: var(--composer-card-max-width);
+  max-width: var(--note-card-max-width);
   text-align: center;
   animation: dream-fade-rise 0.35s ease;
 }
