@@ -31,18 +31,26 @@
   <rect width="1200" height="630" fill="url(#skyGlow2)"/>
 
   <g transform="translate(600 340)">
-    <ellipse cx="0" cy="118" rx="158" ry="38" fill="url(#groundShadow)"/>
+    <ellipse cx="0" cy="176" rx="105" ry="38" fill="url(#groundShadow)"/>
 
-    <g transform="translate(-195 -108)" filter="url(#shadow)">
-      <!-- Envelope body -->
-      <path d="M 0 0 L 0 160 Q 0 166 6 166 L 384 166 Q 390 166 390 160 L 390 0 Z" fill="#352848"/>
-      <polygon points="0,58 195,58 0,166" fill="#2a1f40"/>
-      <polygon points="390,58 195,58 390,166" fill="#2a1f40"/>
-      <!-- Flap -->
-      <polygon points="0,0 390,0 195,58" fill="#1e1630"/>
-      <!-- Seal -->
-      <circle cx="195" cy="58" r="33" fill="#d4a574"/>
-      <text x="195" y="62" text-anchor="middle" dominant-baseline="middle" fill="#1a1428" font-size="28" font-family="Georgia, serif">'</text>
+    <g transform="scale(2) translate(-130 -83)" filter="url(#shadow)">
+      <path
+        d="M 0 58 L 0 160 Q 0 166 6 166 L 254 166 Q 260 166 260 160 L 260 58 Z"
+        fill="#352848"
+      />
+      <polygon points="0,58 130,58 0,166" fill="#2a1f40"/>
+      <polygon points="260,58 130,58 260,166" fill="#2a1f40"/>
+      <polygon points="0,0 260,0 130,58" fill="#1e1630"/>
+      <circle cx="130" cy="58" r="22" fill="#d4a574"/>
+      <text
+        x="130"
+        y="59"
+        text-anchor="middle"
+        dominant-baseline="middle"
+        fill="#1a1428"
+        font-size="18"
+        font-family="Georgia, serif"
+      >&#10023;</text>
     </g>
   </g>
 </svg>
