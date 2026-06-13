@@ -1,6 +1,7 @@
 .note-card {
   position: relative;
   width: 100%;
+  max-width: var(--note-card-max-width);
   min-height: 280px;
   filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.1));
 }
@@ -360,5 +361,46 @@
   }
   50% {
     background-position: 100% 50%;
+  }
+}
+
+/* Receiver reveal — staggered text entrance */
+.note-card--reveal .note-card__salutation,
+.note-card--reveal .note-card__body-wrap,
+.note-card--reveal .note-card__valediction {
+  opacity: 0;
+  animation: note-reveal-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.note-card--reveal .note-card__salutation {
+  animation-delay: 0ms;
+}
+
+.note-card--reveal .note-card__body-wrap {
+  animation-delay: 120ms;
+}
+
+.note-card--reveal .note-card__valediction {
+  animation-delay: 240ms;
+}
+
+@keyframes note-reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-card--reveal .note-card__salutation,
+  .note-card--reveal .note-card__body-wrap,
+  .note-card--reveal .note-card__valediction {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

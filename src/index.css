@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+:root {
+  --note-card-max-width: min(550px, calc(100vw - 2.5rem));
+}
+
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

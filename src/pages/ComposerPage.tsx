@@ -5,6 +5,7 @@ import { ANIMATIONS } from '../data/animations'
 import { FitTextScale } from '../components/FitTextScale'
 import { NoteCard } from '../components/NoteCard'
 import { ParticleCanvas } from '../components/ParticleCanvas'
+import { DreamAmbient } from '../components/DreamAmbient'
 import { ShareModal } from '../components/ShareModal'
 import { noteShareUrl } from '../lib/encodeNote'
 import { formatSalutation, formatValediction, stripSalutationPunctuation, stripValedictionPunctuation } from '../lib/formatNoteFields'
@@ -91,32 +92,6 @@ function DecoratedValedictionInput({
     </span>
   )
 }
-
-const ComposerAmbient = memo(function ComposerAmbient() {
-  return (
-    <div className="composer__ambient" aria-hidden="true">
-      <div className="composer__stars" />
-      <div className="composer__cloud-field">
-        <span className="composer__cloud-puff composer__cloud-puff--1" />
-        <span className="composer__cloud-puff composer__cloud-puff--2" />
-        <span className="composer__cloud-puff composer__cloud-puff--3" />
-        <span className="composer__cloud-puff composer__cloud-puff--4" />
-        <span className="composer__cloud-puff composer__cloud-puff--5" />
-        <span className="composer__cloud-puff composer__cloud-puff--6" />
-        <span className="composer__cloud-puff composer__cloud-puff--7" />
-        <span className="composer__cloud-puff composer__cloud-puff--8" />
-        <span className="composer__cloud-puff composer__cloud-puff--9" />
-        <span className="composer__cloud-puff composer__cloud-puff--10" />
-        <span className="composer__cloud-puff composer__cloud-puff--11" />
-        <span className="composer__cloud-puff composer__cloud-puff--12" />
-        <span className="composer__cloud-puff composer__cloud-puff--13" />
-        <span className="composer__cloud-puff composer__cloud-puff--14" />
-      </div>
-      <div className="composer__clouds composer__clouds--horizon" />
-      <div className="composer__glitter" />
-    </div>
-  )
-})
 
 const StylePickerSection = memo(function StylePickerSection({
   styleId,
@@ -389,8 +364,8 @@ export function ComposerPage() {
   }
 
   return (
-    <div className="composer">
-      <ComposerAmbient />
+    <div className="composer dream-sky-bg">
+      <DreamAmbient variant="full" />
 
       <header className="composer__header">
         <div className="composer__logo-wrap">

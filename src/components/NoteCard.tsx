@@ -8,6 +8,7 @@ import './NoteCard.css'
 interface NoteCardProps {
   note: NoteData
   showParticles?: boolean
+  revealContent?: boolean
 }
 
 function surfaceClass(style: ReturnType<typeof getCardStyle>): string {
@@ -16,12 +17,14 @@ function surfaceClass(style: ReturnType<typeof getCardStyle>): string {
   return 'note-card__surface--fill'
 }
 
-export function NoteCard({ note, showParticles = true }: NoteCardProps) {
+export function NoteCard({ note, showParticles = true, revealContent = false }: NoteCardProps) {
   const style = getCardStyle(note.styleId)
 
   return (
     <article
-      className={`note-card note-card--${style.id} note-card--border-${style.border.style}`}
+      className={`note-card note-card--${style.id} note-card--border-${style.border.style}${
+        revealContent ? ' note-card--reveal' : ''
+      }`}
       style={
         {
           '--card-bg': style.colors.bg,

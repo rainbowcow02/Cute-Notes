@@ -1,0 +1,435 @@
+/* ── Shared dreamcore tokens ── */
+:root {
+  --dream-sky-blue: #dceeff;
+  --dream-sky-lavender: #ede4ff;
+  --dream-sky-pink: #fce4f0;
+  --dream-sky-pearl: #fff8fc;
+  --dream-lilac: #c4a8e0;
+  --dream-pink: #f0b0d8;
+  --dream-rose: #f8d0e8;
+  --dream-chrome-light: #ffffff;
+  --dream-chrome-mid: #e8dff8;
+  --dream-chrome-dark: #b89ad0;
+  --dream-glass: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 250, 252, 0.86) 48%,
+    rgba(248, 242, 255, 0.9) 100%
+  );
+  --dream-glass-border: rgba(255, 255, 255, 0.82);
+  --dream-text: #6a5080;
+  --dream-text-muted: rgba(106, 80, 128, 0.72);
+  --dream-header-clearance: 11rem;
+}
+
+/* Layered pastel sky — shared by composer and receiver */
+.dream-sky-bg {
+  background:
+    radial-gradient(ellipse 110% 55% at 50% 105%, rgba(252, 200, 220, 0.55) 0%, transparent 58%),
+    radial-gradient(ellipse 75% 45% at 12% 35%, rgba(220, 210, 255, 0.5) 0%, transparent 55%),
+    radial-gradient(ellipse 65% 40% at 88% 28%, rgba(200, 230, 255, 0.55) 0%, transparent 52%),
+    linear-gradient(
+      180deg,
+      #dceeff 0%,
+      #e8e4ff 28%,
+      #f0e0f8 52%,
+      #fce4f0 78%,
+      #fff0f5 100%
+    );
+}
+
+/* ── Ambient sky layers ── */
+.dream-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.dream-ambient__stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle 5px at 12% 10%, rgba(255, 255, 255, 0.98) 0%, transparent 68%),
+    radial-gradient(circle 20px at 12% 10%, rgba(255, 255, 255, 0.42) 0%, transparent 72%),
+    radial-gradient(circle 6.5px at 50% 5%, rgba(255, 255, 255, 0.98) 0%, transparent 70%),
+    radial-gradient(circle 26px at 50% 5%, rgba(255, 255, 255, 0.45) 0%, transparent 70%),
+    radial-gradient(circle 5px at 86% 9%, rgba(255, 255, 255, 0.95) 0%, transparent 68%),
+    radial-gradient(circle 22px at 86% 9%, rgba(255, 252, 255, 0.36) 0%, transparent 72%),
+    radial-gradient(circle 4.5px at 18% 42%, rgba(255, 255, 255, 0.82) 0%, transparent 65%),
+    radial-gradient(circle 17px at 18% 42%, rgba(255, 255, 255, 0.3) 0%, transparent 72%),
+    radial-gradient(circle 4.5px at 62% 40%, rgba(255, 255, 255, 0.78) 0%, transparent 65%),
+    radial-gradient(circle 17px at 62% 40%, rgba(255, 252, 255, 0.28) 0%, transparent 72%);
+  opacity: 0.95;
+  animation: dream-stars-twinkle 5.5s ease-in-out infinite alternate;
+}
+
+.dream-ambient__clouds {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  pointer-events: none;
+}
+
+.dream-ambient__clouds--horizon {
+  bottom: 0;
+  height: 62vh;
+  max-height: calc(100% - var(--dream-header-clearance) * 1.5);
+  background:
+    radial-gradient(ellipse 52% 44% at 5% 100%, rgba(255, 255, 255, 0.92) 0%, transparent 68%),
+    radial-gradient(ellipse 44% 38% at 28% 96%, rgba(252, 215, 235, 0.78) 0%, transparent 66%),
+    radial-gradient(ellipse 58% 50% at 52% 100%, rgba(255, 255, 255, 0.88) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 40% at 74% 94%, rgba(240, 225, 255, 0.72) 0%, transparent 68%),
+    radial-gradient(ellipse 38% 32% at 94% 88%, rgba(255, 240, 248, 0.65) 0%, transparent 64%),
+    radial-gradient(ellipse 30% 26% at 18% 82%, rgba(255, 255, 255, 0.55) 0%, transparent 62%);
+  filter: blur(5px);
+  animation: dream-clouds-drift 24s ease-in-out infinite alternate;
+}
+
+.dream-ambient__cloud-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dream-ambient--full .dream-ambient__cloud-field {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.35) calc(var(--dream-header-clearance) * 0.55),
+    #000 var(--dream-header-clearance)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.35) calc(var(--dream-header-clearance) * 0.55),
+    #000 var(--dream-header-clearance)
+  );
+}
+
+.dream-ambient__cloud-puff {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.dream-ambient__cloud-puff--1 {
+  width: 220px;
+  height: 130px;
+  bottom: 8%;
+  left: -4%;
+  background: radial-gradient(ellipse at 40% 45%, rgba(255, 255, 255, 0.95) 0%, rgba(252, 220, 240, 0.55) 55%, transparent 72%);
+  filter: blur(6px);
+  animation: dream-puff-float-a 22s ease-in-out infinite;
+}
+
+.dream-ambient__cloud-puff--2 {
+  width: 180px;
+  height: 110px;
+  bottom: 14%;
+  left: 12%;
+  background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.9) 0%, rgba(248, 210, 235, 0.5) 50%, transparent 70%);
+  filter: blur(8px);
+  animation: dream-puff-float-b 26s ease-in-out infinite reverse;
+}
+
+.dream-ambient__cloud-puff--3 {
+  width: 260px;
+  height: 150px;
+  bottom: 4%;
+  left: 28%;
+  background: radial-gradient(ellipse at 45% 42%, rgba(255, 255, 255, 0.92) 0%, rgba(252, 225, 245, 0.6) 52%, transparent 74%);
+  filter: blur(5px);
+  animation: dream-puff-float-c 20s ease-in-out infinite;
+}
+
+.dream-ambient__cloud-puff--4 {
+  width: 200px;
+  height: 120px;
+  bottom: 10%;
+  left: 48%;
+  background: radial-gradient(ellipse at 55% 38%, rgba(255, 255, 255, 0.88) 0%, rgba(240, 220, 255, 0.55) 48%, transparent 72%);
+  filter: blur(7px);
+  animation: dream-puff-float-a 24s ease-in-out infinite reverse;
+}
+
+.dream-ambient__cloud-puff--5 {
+  width: 240px;
+  height: 140px;
+  bottom: 6%;
+  right: 18%;
+  background: radial-gradient(ellipse at 42% 44%, rgba(255, 255, 255, 0.94) 0%, rgba(252, 218, 238, 0.58) 54%, transparent 73%);
+  filter: blur(6px);
+  animation: dream-puff-float-b 21s ease-in-out infinite;
+}
+
+.dream-ambient__cloud-puff--6 {
+  width: 190px;
+  height: 105px;
+  bottom: 16%;
+  right: 2%;
+  background: radial-gradient(ellipse at 48% 40%, rgba(255, 255, 255, 0.85) 0%, rgba(235, 220, 255, 0.5) 50%, transparent 70%);
+  filter: blur(9px);
+  animation: dream-puff-float-c 28s ease-in-out infinite reverse;
+}
+
+.dream-ambient__cloud-puff--7 {
+  width: 160px;
+  height: 95px;
+  bottom: 22%;
+  left: 6%;
+  background: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.75) 0%, rgba(252, 225, 242, 0.42) 55%, transparent 72%);
+  filter: blur(10px);
+  animation: dream-puff-float-a 30s ease-in-out infinite;
+}
+
+.dream-ambient__cloud-puff--8 {
+  width: 140px;
+  height: 85px;
+  bottom: 28%;
+  right: 8%;
+  background: radial-gradient(ellipse at 45% 42%, rgba(255, 255, 255, 0.7) 0%, rgba(240, 225, 255, 0.4) 52%, transparent 70%);
+  filter: blur(11px);
+  animation: dream-puff-float-b 27s ease-in-out infinite reverse;
+}
+
+.dream-ambient__cloud-puff--9 {
+  width: 120px;
+  height: 70px;
+  top: 42%;
+  left: -2%;
+  background: radial-gradient(ellipse at 40% 50%, rgba(255, 255, 255, 0.65) 0%, rgba(252, 220, 240, 0.35) 58%, transparent 75%);
+  filter: blur(12px);
+  animation: dream-puff-float-c 25s ease-in-out infinite;
+}
+
+.dream-ambient__cloud-puff--10 {
+  width: 150px;
+  height: 88px;
+  top: 38%;
+  right: -1%;
+  background: radial-gradient(ellipse at 55% 45%, rgba(255, 255, 255, 0.68) 0%, rgba(235, 220, 255, 0.38) 54%, transparent 72%);
+  filter: blur(12px);
+  animation: dream-puff-float-a 29s ease-in-out infinite reverse;
+}
+
+.dream-ambient__cloud-puff--11 {
+  width: 100px;
+  height: 60px;
+  top: 52%;
+  left: 14%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.55) 0%, rgba(252, 225, 245, 0.3) 60%, transparent 78%);
+  filter: blur(14px);
+  animation: dream-puff-float-b 23s ease-in-out infinite;
+}
+
+.dream-ambient__cloud-puff--12 {
+  width: 110px;
+  height: 65px;
+  top: 48%;
+  right: 16%;
+  background: radial-gradient(ellipse at 48% 48%, rgba(255, 255, 255, 0.58) 0%, rgba(240, 225, 255, 0.32) 56%, transparent 76%);
+  filter: blur(13px);
+  animation: dream-puff-float-c 31s ease-in-out infinite reverse;
+}
+
+.dream-ambient__cloud-puff--13 {
+  width: 170px;
+  height: 100px;
+  bottom: 32%;
+  left: 38%;
+  background: radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.62) 0%, rgba(252, 218, 238, 0.38) 52%, transparent 74%);
+  filter: blur(10px);
+  animation: dream-puff-float-a 26s ease-in-out infinite;
+}
+
+.dream-ambient__cloud-puff--14 {
+  width: 130px;
+  height: 78px;
+  top: 32%;
+  left: 42%;
+  background: radial-gradient(ellipse at 45% 45%, rgba(255, 255, 255, 0.5) 0%, rgba(252, 225, 242, 0.28) 58%, transparent 76%);
+  filter: blur(14px);
+  animation: dream-puff-float-b 33s ease-in-out infinite reverse;
+}
+
+.dream-ambient__glitter {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle 4.5px at 22% 9%, rgba(255, 255, 255, 0.95) 0%, transparent 68%),
+    radial-gradient(ellipse 1.5px 17px at 22% 9%, rgba(255, 255, 255, 0.75) 0%, transparent 72%),
+    radial-gradient(ellipse 17px 1.5px at 22% 9%, rgba(255, 255, 255, 0.75) 0%, transparent 72%),
+    radial-gradient(circle 20px at 22% 9%, rgba(255, 255, 255, 0.36) 0%, transparent 72%),
+    radial-gradient(circle 5px at 48% 6%, rgba(255, 255, 255, 0.94) 0%, transparent 68%),
+    radial-gradient(ellipse 1.5px 18px at 48% 6%, rgba(255, 255, 255, 0.72) 0%, transparent 72%),
+    radial-gradient(ellipse 18px 1.5px at 48% 6%, rgba(255, 255, 255, 0.72) 0%, transparent 72%),
+    radial-gradient(circle 22px at 48% 6%, rgba(255, 252, 255, 0.32) 0%, transparent 72%),
+    radial-gradient(circle 4.5px at 74% 11%, rgba(255, 255, 255, 0.92) 0%, transparent 68%),
+    radial-gradient(ellipse 1.5px 15px at 74% 11%, rgba(255, 255, 255, 0.72) 0%, transparent 72%),
+    radial-gradient(ellipse 15px 1.5px at 74% 11%, rgba(255, 255, 255, 0.72) 0%, transparent 72%),
+    radial-gradient(circle 18px at 74% 11%, rgba(252, 250, 255, 0.34) 0%, transparent 72%),
+    radial-gradient(circle 4.5px at 18% 62%, rgba(255, 255, 255, 0.82) 0%, transparent 68%),
+    radial-gradient(circle 17px at 18% 62%, rgba(255, 255, 255, 0.3) 0%, transparent 72%),
+    radial-gradient(circle 4.5px at 62% 58%, rgba(255, 255, 255, 0.78) 0%, transparent 68%),
+    radial-gradient(circle 17px at 62% 58%, rgba(255, 252, 255, 0.28) 0%, transparent 72%),
+    radial-gradient(circle 5px at 88% 50%, rgba(255, 255, 255, 0.82) 0%, transparent 68%),
+    radial-gradient(circle 18px at 88% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 72%),
+    radial-gradient(circle 4.5px at 32% 74%, rgba(255, 255, 255, 0.72) 0%, transparent 68%),
+    radial-gradient(circle 5px at 48% 65%, rgba(255, 255, 255, 0.82) 0%, transparent 70%),
+    radial-gradient(circle 17px at 48% 65%, rgba(255, 252, 255, 0.28) 0%, transparent 72%);
+  animation: dream-glitter 4.5s ease-in-out infinite;
+  opacity: 0.88;
+}
+
+/* ── Lite variant (receiver page) ── */
+.dream-ambient--lite .dream-ambient__stars {
+  background-image:
+    radial-gradient(circle 5px at 50% 6%, rgba(255, 255, 255, 0.98) 0%, transparent 70%),
+    radial-gradient(circle 26px at 50% 6%, rgba(255, 255, 255, 0.45) 0%, transparent 70%),
+    radial-gradient(circle 4.5px at 28% 38%, rgba(255, 255, 255, 0.82) 0%, transparent 65%),
+    radial-gradient(circle 17px at 28% 38%, rgba(255, 255, 255, 0.3) 0%, transparent 72%);
+  animation: dream-stars-twinkle-lite 5.5s ease-in-out infinite alternate;
+}
+
+.dream-ambient--lite .dream-ambient__clouds--horizon {
+  animation: none;
+}
+
+.dream-ambient--lite .dream-ambient__cloud-puff--1,
+.dream-ambient--lite .dream-ambient__cloud-puff--3 {
+  transform: scale(0.85);
+}
+
+/* ── Full variant mobile degradation ── */
+@media (max-width: 767px) {
+  .dream-ambient--full .dream-ambient__cloud-puff--2,
+  .dream-ambient--full .dream-ambient__cloud-puff--4,
+  .dream-ambient--full .dream-ambient__cloud-puff--5,
+  .dream-ambient--full .dream-ambient__cloud-puff--6,
+  .dream-ambient--full .dream-ambient__cloud-puff--7,
+  .dream-ambient--full .dream-ambient__cloud-puff--8,
+  .dream-ambient--full .dream-ambient__cloud-puff--9,
+  .dream-ambient--full .dream-ambient__cloud-puff--10,
+  .dream-ambient--full .dream-ambient__cloud-puff--11,
+  .dream-ambient--full .dream-ambient__cloud-puff--12,
+  .dream-ambient--full .dream-ambient__cloud-puff--13,
+  .dream-ambient--full .dream-ambient__cloud-puff--14 {
+    display: none;
+  }
+
+  .dream-ambient--full .dream-ambient__cloud-puff--1,
+  .dream-ambient--full .dream-ambient__cloud-puff--3 {
+    will-change: auto;
+    transform: scale(0.85);
+  }
+
+  .dream-ambient--full .dream-ambient__clouds--horizon {
+    animation: none;
+  }
+
+  .dream-ambient--full .dream-ambient__stars {
+    background-image:
+      radial-gradient(circle 5px at 50% 6%, rgba(255, 255, 255, 0.98) 0%, transparent 70%),
+      radial-gradient(circle 26px at 50% 6%, rgba(255, 255, 255, 0.45) 0%, transparent 70%),
+      radial-gradient(circle 4.5px at 28% 38%, rgba(255, 255, 255, 0.82) 0%, transparent 65%),
+      radial-gradient(circle 17px at 28% 38%, rgba(255, 255, 255, 0.3) 0%, transparent 72%);
+    animation: dream-stars-twinkle-lite 5.5s ease-in-out infinite alternate;
+  }
+
+  .dream-ambient--full .dream-ambient__glitter {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dream-ambient__stars,
+  .dream-ambient__clouds--horizon,
+  .dream-ambient__cloud-puff,
+  .dream-ambient__glitter {
+    animation: none !important;
+  }
+}
+
+/* ── Ambient keyframes ── */
+@keyframes dream-stars-twinkle-lite {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dream-stars-twinkle {
+  0%,
+  100% {
+    opacity: 0.8;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes dream-clouds-drift {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  100% {
+    transform: translateX(2.5%) translateY(-1%);
+  }
+}
+
+@keyframes dream-puff-float-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(12px, -8px) scale(1.03);
+  }
+  66% {
+    transform: translate(-8px, 5px) scale(0.98);
+  }
+}
+
+@keyframes dream-puff-float-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  40% {
+    transform: translate(-14px, 6px) scale(1.04);
+  }
+  70% {
+    transform: translate(10px, -4px) scale(0.97);
+  }
+}
+
+@keyframes dream-puff-float-c {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(8px, 10px) scale(1.02);
+  }
+}
+
+@keyframes dream-glitter {
+  0%,
+  100% {
+    opacity: 0.76;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.22);
+  }
+}

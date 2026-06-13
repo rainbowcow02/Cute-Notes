@@ -1,4 +1,5 @@
 .envelope-scene {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -7,18 +8,96 @@
   flex: 1;
   min-height: min(100%, calc(100vh - 4rem));
   padding: 2rem 1.25rem;
+  gap: 1.75rem;
 }
 
-.envelope-scene__opened {
+.envelope-scene__stage {
+  position: relative;
+  width: min(100%, 420px);
+  min-height: 420px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.75rem;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-scene--sealed .envelope-scene__stage {
+  cursor: pointer;
+}
+
+.envelope-scene--sealed .envelope-scene__stage:focus-visible {
+  outline: 2px solid #c87898;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.envelope-scene:not(.envelope-scene--sealed) .envelope-scene__prompt-row {
+  position: absolute;
   width: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope-scene__prompt-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+.envelope-scene__prompt-row--fade {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope-scene__stack {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.envelope-scene__stack::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 86px);
+  width: min(72%, 220px);
+  height: 54px;
+  transform: translateX(-50%) translateY(20px);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 122% 65% at 50% 0%,
+    rgba(45, 30, 70, 0.52) 0%,
+    rgba(45, 30, 70, 0.31) 40%,
+    rgba(45, 30, 70, 0.13) 66%,
+    transparent 94%
+  );
+  filter: blur(16px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.envelope-scene--opening .envelope-scene__stack::before,
+.envelope-scene--revealed .envelope-scene__stack::before {
+  opacity: 0;
+  transition: opacity 220ms ease;
 }
 
 .envelope-scene__send-back {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
   font-family: 'Itim', cursive;
   font-size: 1.05rem;
   color: #c87898;
@@ -28,23 +107,12 @@
   border: 1.5px solid #e8c0d0;
   background: rgba(255, 255, 255, 0.5);
   transition: background 0.15s ease, transform 0.15s ease;
+  animation: send-back-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 .envelope-scene__send-back:hover {
   background: #fff;
-  transform: translateY(-1px);
-}
-
-.envelope {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
+  transform: translateX(-50%) translateY(-1px);
 }
 
 .envelope__prompt {
@@ -62,16 +130,131 @@
   letter-spacing: 0.04em;
 }
 
-.envelope__svg {
-  display: block;
-  flex-shrink: 0;
+/* ── Envelope layers (body → card → flap) ── */
+.envelope__body-wrap,
+.envelope__flap-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260px;
+  height: 166px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
+.envelope__body-wrap {
+  z-index: 1;
+}
+
+.envelope__flap-wrap {
+  z-index: 3;
+  perspective: 650px;
+  perspective-origin: center 0;
+  overflow: visible;
+}
+
+.envelope__flap-hinge {
+  position: absolute;
+  inset: 0;
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.envelope__flap-hinge--open {
+  animation:
+    envelope-flap-fold 750ms cubic-bezier(0.25, 0.85, 0.35, 1) 200ms forwards,
+    envelope-flap-vanish 280ms ease 1050ms forwards;
+}
+
+.envelope-scene--opening .envelope__flap-wrap {
+  animation: envelope-flap-tuck 0s linear 920ms forwards;
+}
+
+@keyframes envelope-flap-tuck {
+  to {
+    z-index: 0;
+  }
+}
+
+.envelope__svg {
+  display: block;
+  overflow: visible;
+}
+
+.envelope-scene--opening .envelope__body {
+  animation: envelope-body-fade 350ms ease 1250ms forwards;
+}
+
+.envelope-scene--revealed .envelope__body-wrap,
+.envelope-scene--revealed .envelope__flap-wrap {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope__seal {
+  transform-box: view-box;
+  transition:
+    opacity 420ms ease 120ms,
+    transform 420ms ease 120ms;
+}
+
+.envelope__seal--break {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+/* ── Card emergence (stack layer between body and flap) ── */
 .envelope-reveal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: min(calc(100vw - 2.5rem), 550px);
+  max-width: var(--note-card-max-width);
   display: flex;
   justify-content: center;
-  width: 100%;
-  animation: card-emerge 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+.envelope-reveal--rising {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 36px)) scale(0.22);
+  animation: card-rise-from-envelope 1100ms cubic-bezier(0.33, 0, 0.2, 1) 850ms both;
+}
+
+.envelope-reveal--complete {
+  pointer-events: auto;
+}
+
+.envelope-reveal .note-card {
+  pointer-events: auto;
+}
+
+/* Hide note text while the envelope opens and the card scales up */
+.envelope-reveal--rising:not(.envelope-reveal--complete) .note-card__salutation,
+.envelope-reveal--rising:not(.envelope-reveal--complete) .note-card__body-wrap,
+.envelope-reveal--rising:not(.envelope-reveal--complete) .note-card__valediction {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* ── Keyframes ── */
+@keyframes envelope-flap-fold {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    /* Stop short of flat — stays visible while folding back on the top hinge */
+    transform: rotateX(-125deg);
+  }
+}
+
+@keyframes envelope-flap-vanish {
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes gentle-bob {
@@ -84,13 +267,60 @@
   }
 }
 
-@keyframes card-emerge {
+@keyframes card-rise-from-envelope {
   from {
     opacity: 0;
-    transform: translateY(40px) scale(0.92);
+    transform: translate(-50%, calc(-50% + 36px)) scale(0.22);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes envelope-body-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes send-back-rise {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .envelope__prompt {
+    animation: none;
+  }
+
+  .envelope__flap-hinge--open {
+    animation: envelope-flap-vanish 150ms ease forwards;
+  }
+
+  .envelope__seal--break {
+    transition: none;
+    opacity: 0;
+  }
+
+  .envelope-scene--opening .envelope__body {
+    animation: envelope-body-fade 150ms ease forwards;
+  }
+
+  .envelope-reveal--rising {
+    animation: none;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .envelope-scene__send-back {
+    animation: none;
   }
 }
