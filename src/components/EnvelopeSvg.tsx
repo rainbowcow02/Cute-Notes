@@ -25,8 +25,27 @@ export function EnvelopeBody({ envelope }: Pick<EnvelopePartProps, 'envelope'>) 
         aria-hidden="true"
       >
         <defs>
-          <filter id="envelope-shadow" x="-8%" y="-4%" width="116%" height="112%">
-            <feDropShadow dx="0" dy="8" stdDeviation="10" floodOpacity="0.18" />
+          <filter
+            id="envelope-shadow"
+            x="-50%"
+            y="-30%"
+            width="200%"
+            height="200%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feDropShadow
+              in="SourceAlpha"
+              dx="0"
+              dy="8"
+              stdDeviation="8"
+              floodColor="#3d2d5c"
+              floodOpacity="0.14"
+              result="shadow"
+            />
+            <feMerge>
+              <feMergeNode in="shadow" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
           </filter>
         </defs>
         <g className="envelope__body" filter="url(#envelope-shadow)">
@@ -57,10 +76,7 @@ export function EnvelopeFlap({
         height={H}
         aria-hidden="true"
       >
-        <g
-          className={`envelope__flap${flapOpen ? ' envelope__flap--open' : ''}`}
-          filter="url(#envelope-shadow)"
-        >
+        <g className={`envelope__flap${flapOpen ? ' envelope__flap--open' : ''}`}>
           {/* Closed: wide edge at top, apex at seal. Opens by folding back around top hinge. */}
           <polygon
             points={`0,0 ${W},0 ${W / 2},${SEAL_Y}`}

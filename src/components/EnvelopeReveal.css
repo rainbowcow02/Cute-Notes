@@ -69,6 +69,33 @@
   overflow: visible;
 }
 
+.envelope-scene__stack::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 86px);
+  width: min(72%, 220px);
+  height: 54px;
+  transform: translateX(-50%) translateY(20px);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 122% 65% at 50% 0%,
+    rgba(45, 30, 70, 0.52) 0%,
+    rgba(45, 30, 70, 0.31) 40%,
+    rgba(45, 30, 70, 0.13) 66%,
+    transparent 94%
+  );
+  filter: blur(16px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.envelope-scene--opening .envelope-scene__stack::before,
+.envelope-scene--revealed .envelope-scene__stack::before {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
 .envelope-scene__send-back {
   font-family: 'Itim', cursive;
   font-size: 1.05rem;
