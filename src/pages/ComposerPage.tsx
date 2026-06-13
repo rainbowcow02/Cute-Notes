@@ -11,13 +11,13 @@ import './ComposerPage.css'
 
 const BODY_MAX = 150
 
-/** Dreamcore exploration demo — Sakura Cloud + cherry blossoms */
+/** Default composer state — Sakura Cloud + cherry blossoms */
 const EXPLORATION_DEMO: NoteData = {
   styleId: 'sakura-cloud',
   animationId: 'cherry-blossoms',
-  salutation: 'dear my little duck prince',
+  salutation: '',
   body: '',
-  valediction: 'your little ketchup packet',
+  valediction: '',
 }
 
 type TextDraft = Pick<NoteData, 'salutation' | 'body' | 'valediction'>
