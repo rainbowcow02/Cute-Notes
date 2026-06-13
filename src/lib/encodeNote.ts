@@ -34,7 +34,7 @@ export function decodeNote(encoded: string): NoteData | null {
 
 /** Production app URL — share links always point here so receivers aren't stuck on localhost. */
 export const PUBLIC_APP_URL =
-  (import.meta.env.VITE_PUBLIC_APP_URL as string | undefined)?.replace(/\/$/, '') ||
+  (import.meta.env?.VITE_PUBLIC_APP_URL as string | undefined)?.replace(/\/$/, '') ||
   'https://cute-notes-roan.vercel.app'
 
 export function noteShareUrl(note: NoteData): string {

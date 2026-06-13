@@ -35,22 +35,22 @@
 
     <g transform="scale(2) translate(-130 -83)" filter="url(#shadow)">
       <path
-        d="M 0 58 L 0 160 Q 0 166 6 166 L 254 166 Q 260 166 260 160 L 260 58 Z"
-        fill="#352848"
+        d="M 0 0 L 0 160 Q 0 166 6 166 L 254 166 Q 260 166 260 160 L 260 0 Z"
+        fill="#fefefe"
       />
-      <polygon points="0,58 130,58 0,166" fill="#2a1f40"/>
-      <polygon points="260,58 130,58 260,166" fill="#2a1f40"/>
-      <polygon points="0,0 260,0 130,58" fill="#1e1630"/>
-      <circle cx="130" cy="58" r="22" fill="#d4a574"/>
+      <polygon points="0,58 130,58 0,166" fill="#dff2dc"/>
+      <polygon points="260,58 130,58 260,166" fill="#dff2dc"/>
+      <polygon points="0,0 260,0 130,58" fill="#c8e8c4"/>
+      <circle cx="130" cy="58" r="22" fill="#0e5be2"/>
       <text
         x="130"
         y="59"
         text-anchor="middle"
         dominant-baseline="middle"
-        fill="#1a1428"
+        fill="#fefefe"
         font-size="18"
         font-family="Georgia, serif"
-      >&#10023;</text>
+      >✦</text>
     </g>
   </g>
 </svg>
